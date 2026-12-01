@@ -45,7 +45,8 @@
   <li><a href="#/part-1"><strong>Part 1:</strong> Exoplanet atmospheres - Theory</a></li>
   <li><a href="#/part-2"><strong>Part 2:</strong> Spectroscopic observations</a></li>
   <li><a href="#/part-3"><strong>Part 3:</strong> Exoplanet retrievals</a></li>
-  <li><a href="#/part-4"><strong>Part 4:</strong> The Project</a></li>
+  <li><a href="#/part-4"><strong>Part 4:</strong> Case studies</a></li>
+  <li><a href="#/part-5"><strong>Part 5:</strong> The Project</a></li>
 </ul>
 
 ---
@@ -54,9 +55,9 @@
 ### Temperature
 - <span class="fragment">Dominated by stellar flux (i.e. little internal energy)</span>
 - <span class="fragment">We can derive the total flux arriving onto a planet from the stellar luminosity ($L = 4 \pi R_s^2 \sigma T_s^4$) and inverse square law ($E_{\rm in, p} = L\frac{\pi R_p^2}{4 \pi a_p^2}$).</span>
-- Planetary **albedo** also important: Earth $A=0.3$ (i.e. 30\% reflected, 70% absorbed), but hot planets have $A<0.1$
-- <span class="fragment">The energy out is then $E_{\rm out, p} = L_p = 4 \pi R_p^2 \sigmaT_p^4$</span>
-- <span class="fragment">Balancing fluxes gives $ 4 \pi R_p^2 \sigmaT_p^4 = 4 \pi R_s^2 \sigma T_s^4 \frac{\pi R_p^2}{4 \pi a_p^2} (1-A) $, and cancelling/rearranging gives: $ T_p =  \sqrt{4}{\frac{R_s^2 T_s^4 (1-A)}{4 a_p^2}} = T_s \sqrt{\frac{R_s}{a}} \sqrt{4}{\frac{(1-A)}{4}} $</span>
+- <span class="fragment">Planetary **albedo** also important: Earth $A=0.3$ (i.e. 30\% reflected, 70% absorbed), but hot planets have $A<0.1$</span>
+- <span class="fragment">The energy out is then $E_{\rm out, p} = L_p = 4 \pi R_p^2 \sigma T_p^4$</span>
+- <span class="fragment">Balancing fluxes gives $ 4 \pi R_p^2 \sigma T_p^4 = 4 \pi R_s^2 \sigma T_s^4 \frac{\pi R_p^2}{4 \pi a_p^2} (1-A) $, and cancelling/rearranging gives: $ T_p =  \sqrt[4]{\frac{R_s^2 T_s^4 (1-A)}{4 a_p^2}} = T_s \sqrt{\frac{R_s}{a}} \sqrt[4]{\frac{(1-A)}{4}} $</span>
 
 -v-
 
@@ -64,7 +65,7 @@
 
 - <span class="fragment">Assuming hydrostatic equilibrium, pressure decreases with height $P = nkT = P_0\exp{-\frac{z}{H}}$.</span>
 - <span class="fragment">The puffiness of the atmosphere is governed by $H$ the scale **height**</span>
-- <span class="fragment">This is defined by $H ≡ \frac{k_B T}{\mu g}, meaning more expanded atmospheres can be due to:</span>
+- <span class="fragment">This is defined by $H ≡ \frac{k_B T}{\mu g}$, meaning more expanded atmospheres can be due to:</span>
   - <span class="fragment">Highest temperature atmospheres ($T$)</span>
   - <span class="fragment">Lower mean molecular weight ($\mu$, i.e. H-He$=2.3$, CO$_2=48$)</span>
   - <span class="fragment">Lower surface gravity ($g$)</span>
@@ -95,7 +96,7 @@
   - <span class="fragment">$\tau << 1$ = "optically thin"; $\tau >?> 1$ = "optically thick".</span>
 - <span class="fragment">The exponential density increase with depth means that almost all absorption of a light ray happens during a ray's closest/tangential approach (i.e. $z_{\rm{min},\nu}$)</span>
 
-<span class="fragment"><div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/transit_scaleheight_apjac7c09f3_lr.jpg" style="width: 100%; max-height: 620px; object-fit: contain; display: block; margin: 0 auto;" /></div></span>
+<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/transit_scaleheight_apjac7c09f3_lr.jpg" style="width: 100%; max-height: 620px; object-fit: contain; display: block; margin: 0 auto;" /></div>
 
 -v-
 
@@ -115,6 +116,12 @@
 - <span class="fragment">Now mostly computed via **ab initio quantum mechanics** to map $10^9$-$10^12$ rovibronic transitions (line positions $\nu_{ul}$, Einstein $A_{ul}$, lower-state energies $E''$). Examples include [ExoMol](https://www.exomol.com/), [HITEMP](https://hitran.org/), [HITRAN](https://hitran.org/), [VALD](https://vald.astro.uu.se/)</span>
 - <span class="fragment">These line-lists then need **broadening** for Doppler (thermal) + Lorentzian (pressure/collisional) effects into Voigt profiles</span>
 - <span class="fragment">Line-by-line $\sigma_\nu(P,T)$ is computationally heavy, so models precompute **opacity sampling** grids or **correlated-$k$** tables (e.g. [helios-k](https://github.com/exoclime/HELIOS-K), [ExoTransmit](https://github.com/elizakempton/ExoTransmit))</span>
+
+-v-
+
+## Absorption Opacities & Line Lists
+
+<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/Opacity-cross-sections-in-the-1-to-5-i-i14m-region-for-H-2-O-in-LTE-and-non-LTE-at-3105170930.png" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
 
 <!--- The effective radius 
 - $z_{\rm{min},\nu}$ varies with wavelength due to opacities-->
@@ -158,6 +165,11 @@
 - <span class="fragment">Phase changes can cause **condensation**, removing a molecule from gas-phase absorption and/or creating clouds/haze particles which can mute spectral features.</span>
   - <span class="fragment">K2-18b features no H$_2$O which could be due to probing layers above condensed H$_2$O clouds.</span>
 - <span class="fragment">Extreme temperatures can **dissociate** and **ionize** molecules, meaning neutral atoms ($\text{Na}$, $\text{K}$, $\text{Fe}$) and ions ($\text{Fe}^+$, $\text{H}^-$) dominate opacities in spectra.</span>
+
+-v-
+
+## Chemical composition 2) Chemical Equilibria
+
 - <span class="fragment">External energy sources may cause atmospheres not in equilibria (i.e. requiring "non-local thermodynamic equilibrium"; non-LTE considerations)</span>
   - <span class="fragment">One example is **photo-chemistry**, i.e. the ability of high-energy stellar photons to create unexpected particles.</span>
     - <span class="fragment">The first JWST observations revealed an unexpected detection of SO$_2$ due to photo-chemistry.</span>
@@ -176,25 +188,24 @@
 
 ## Clouds, Haze & Scattering
 
-- **Clouds** (Condensation): Gas condensates (silicates, salts, ices) with concentration shaped by vertical mixing ($K_{zz}$) vs. gravitational settling ($f_{\text{sed}}$).
-- **Scattering Regimes** depends on particle size $d$:
-  - **Small grains** ($2\pi d \lesssim \lambda$): Stronger extinction at shorter wavelengths—steep blue/optical slopes that can mimic or add to Rayleigh scattering.
-  - **Large grains** ($2\pi d \gg \lambda$): Nearly wavelength-independent ("grey") opacity across the infrared—flattening or muting molecular absorption peaks.
-- **Hazes** (Photochemistry): UV photons dissociate parent gases ($\text{CH}_4$, $\text{NH}_3$, $\text{CO}_2$, $\text{H}_2\text{S}$) high up, forming organic or sulfur aerosols lofted aloft.
-- **Spectroscopic Impact**: High cloud decks mask deeper gas layers and can bias 1D retrievals when terminators have patchy clouds or morning–evening asymmetries.
-  - Muted spectral features from clouds can mimic muted spectral features from high $\mu$ (i.e. small $H$)
+- <span class="fragment">**Clouds** (Condensation): Gas condensates (silicates, salts, ices) with concentration shaped by vertical mixing ($K_{zz}$) vs. gravitational settling ($f_{\text{sed}}$).</span>
+- <span class="fragment">**Scattering Regimes** depends on particle size $d$:</span>
+  - <span class="fragment">**Small grains** ($2\pi d \lesssim \lambda$): Stronger extinction at shorter wavelengths—steep blue/optical slopes that can mimic or add to Rayleigh scattering.</span>
+  - <span class="fragment">**Large grains** ($2\pi d \gg \lambda$): Nearly wavelength-independent ("grey") opacity across the infrared—flattening or muting molecular absorption peaks.</span>
+- <span class="fragment">**Hazes** (Photochemistry): UV photons dissociate parent gases ($\text{CH}_4$, $\text{NH}_3$, $\text{CO}_2$, $\text{H}_2\text{S}$) high up, forming organic or sulfur aerosols lofted aloft.</span>
+- <span class="fragment">**Spectroscopic Impact**: High cloud decks mask deeper gas layers and can bias 1D retrievals when terminators have patchy clouds or morning–evening asymmetries.</span>
+  - <span class="fragment">Muted spectral features from clouds can mimic muted spectral features from high $\mu$ (i.e. small $H$)</span>
 
 -v-
 
 ## 3D effects
 
 - Temperature varies around a planet, e.g. thermal gradients day–night, equator–pole, and morning–evening limb.
-- **Heat Redistribution Efficiency ($\epsilon$)**: Parameterizes how much stellar energy absorbed on the dayside is transported to the nightside.
-  - Ultra-hot Jupiters ($T_{\rm eq}>2000K$) have low $\epsilon$: extreme temperatures shorten the radiative cooling timescale ($\tau_{\text{rad}} \propto T^{-3}$) below the horizontal advection/wind timescale ($\tau_{\text{adv}}$). Gas radiates heat away before day-to-night transport can evenly mix it.
-- **Equilibrium Chemistry Across the Limb**: Temperature swings across the terminator shift chemical equilibria e.g. $\text{CO} \to \text{CH}_4$ in hotter regions, $\text{H}_2 \to 2H$, and molecules into atoms/ions on the hot dayside that can recombine along cooler limbs/nightside.
-- Transmission Spectrum Signatures:
-  - **Morning vs. evening limb asymmetry**: Different temperatures and compositions on the leading vs. trailing terminator alter scale height ($H = k_B T / (\mu g)$) and line strengths/Doppler shifts.
-  - **Clouds & hazes**: Cooler limbs or morning terminators reach condensation thresholds more easily, creating patchy clouds or slopes that partially mute features and bias 1D retrievals.- 
+- <span class="fragment">**Heat Redistribution Efficiency ($\epsilon$)**: Parameterizes how much stellar energy absorbed on the dayside is transported to the nightside.</span>
+  - <span class="fragment">Ultra-hot Jupiters ($T_{\rm eq}>2000K$) have low $\epsilon$: extreme $T$ shortens the radiative cooling timescale ($\tau_{\text{rad}} \propto T^{-3}$) below the horizontal advection/wind timescale ($\tau_{\text{adv}}$). Gas radiates heat away before day-to-night transport can evenly mix it.</span>
+- <span class="fragment">**Equilibrium Chemistry Across the Limb**: Temperature swings across the terminator shift chemical equilibria e.g. $\text{CO} \to \text{CH}_4$ in hotter regions, $\text{H}_2 \to 2H$, and molecules into atoms/ions on the hot dayside that can recombine along cooler limbs/nightside.</span>
+- <span class="fragment">**Morning vs. evening limb asymmetry**: Different temperatures and compositions on the leading vs. trailing terminator alter scale height ($H = k_B T / (\mu g)$) and line strengths/Doppler shifts.</span>
+- <span class="fragment">**Clouds & hazes**: Cooler limbs or morning terminators reach condensation thresholds more easily, creating patchy clouds or slopes that partially mute features and bias 1D retrievals.</span>
 
 ---
 <h2 id="part-2" class="slide-part-title">Part 2: Spectroscopic observations</h2>
@@ -211,7 +222,7 @@
 - <span class="fragment">Atmospheric scale height is the fundamental length scale probed in transmission spectroscopy.</span>
 - <span class="fragment">This is therefore directly measured via changes in the implied planetary radius with wavelength (i.e. $R_p ± H$).</span>
 - <span class="fragment">The scale height $H$, modulates observed transit depth via a difference in projected transit area $A$: $\delta = \deltaA/A = \frac{2\pi R_P H}{}\pi R_s^2$.</span>
-- Constraints on $H$ requires an equilibrium temperature (from planetary orbit), a surface gravity (from precise mass & radius), and mean molecular weight ($\mu\approx2.3$ for gas giants, unknown for other planets) are required to estimate $H$.
+- <span class="fragment">Constraints on $H$ requires an equilibrium temperature (from planetary orbit), a surface gravity (from precise mass & radius), and mean molecular weight ($\mu\approx2.3$ for gas giants, unknown for other planets) are required to estimate $H$.</span>
 - <span class="fragment">If the precision of radii measured across multiple wavelengths is sufficient to resolve changes on the order of the scale height, transmission spectroscopy will reveal variation due to atmospheric absorption.</span>
 
 -v-
@@ -221,7 +232,7 @@
 - <span class="fragment">We have seen that the scale height gives us the expected feature amplitude (in km, but also in terms of transit depth, i.e. ppm)</span>
 - <span class="fragment">We also need to compute some photometric precision which can be achieve with a telescope in a given wavelength (e.g. JWST/NIRSpec at 3.4-3.5$\mu$m)</span>
   - <span class="fragment">This is fundamentally related to the stellar flux in that wavelength (typically 2MASS JHK bands for JWST)</span>
-- Hence we can estimate the expected transit SNR given some guess on mean molecular weight $\mu$.
+- <span class="fragment">Hence we can estimate the expected transit SNR given some guess on mean molecular weight $\mu$.</span>
 - <span class="fragment">This was done for all planets for JWST, and is known as the "Transmission Spectroscopy Metric" [TSM, Kempton 2018](https://arxiv.org/abs/1805.03671):</span>
   - <span class="fragment">${\rm TSM} \propto \frac{R_p^3 T_{\rm eq}}{M_p R_∗^2}\times10^{−m_J/5}$</span>
 
@@ -233,7 +244,7 @@
   - <span class="fragment">N images (taking duration $N_{\rm exp} \times t_{\rm exp} \sim 2t_{\rm dur}$)</span>
   - <span class="fragment">2D image each of which contains a spectrum (potentially in multiple orders)</span>
 
-<div style="text-align: center; width: 100%;"><img src="https://exotedrf.readthedocs.io/en/latest/_images/content_notebooks_tutorial_niriss-soss_29_0.png" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
+<div style="text-align: center; width: 100%;"><img src="https://exotedrf.readthedocs.io/en/latest/_images/content_notebooks_tutorial_niriss-soss_29_0.png" style="height: 250px;" /></div>
 
 - <span class="fragment">Apply noise model to separate e.g. bakground & extract a spectrum</span>
 - <span class="fragment">Result: 2D dataset of $N_{\rm exp} \times N_{\rm bins}$</span>
@@ -278,7 +289,7 @@
 - <span class="fragment">This allows the temperature and molecular abundances of the hot dayside to be measured (often revealing inversions)</span>
 - <span class="fragment">Can be performed on planets without any atmosphere (e.g. the ["hot rocks survey"](https://arxiv.org/html/2503.19772v1))</span>
 
-<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/K2141b_surface_composition.png" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
+<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/K2141b_surface_composition.png" style="height: 250px;" /></div>
 
 -v-
 
@@ -291,13 +302,13 @@
 
 ## HST
 
-- 2.4m telescope in LEO observing in UV, visible & NIR.
-- First ever measurement of exoplanetary atmosphere - [atomic Na in HD209458b in 2001](https://arxiv.org/abs/astro-ph/0111544)
-- WFC3, observing in 1.1-1.7$\mu$m regime, was the most-used instrument for spectroscopy pre-JWST.
-  - Enabled detections of water
-  - Focussed on hot Jupiters
-- STIS (0.3-1.0$\mu$m) also provided haze slopes and Na/K detections.
-- Systematics due to space-angle orbit and detector limit precision.
+- <span class="fragment">2.4m telescope in LEO observing in UV, visible & NIR.</span>
+- <span class="fragment">First ever measurement of exoplanetary atmosphere - [atomic Na in HD209458b in 2001](https://arxiv.org/abs/astro-ph/0111544)</span>
+- <span class="fragment">WFC3, observing in 1.1-1.7$\mu$m regime, was the most-used instrument for spectroscopy pre-JWST.</span>
+  - <span class="fragment">Enabled detections of water</span>
+  - <span class="fragment">Focussed on hot Jupiters</span>
+- <span class="fragment">STIS (0.3-1.0$\mu$m) also provided haze slopes and Na/K detections.</span>
+- <span class="fragment">Systematics due to space-angle orbit and detector limit precision.</span>
 
 -v-
 
@@ -305,13 +316,13 @@
 
 <div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/HST_HJ_survey_sci16009b-3417303688.jpg" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
 
-+ Spitzer also often used for 3.5 & 5$\mu$m measurements pre-2018.
++ <span class="fragment">Spitzer also often used for 3.5 & 5$\mu$m measurements pre-2018.</span>
 
 -v-
 
 ## JWST
 
-- 6.5m mirror performing spectroscopy across 4 instruments in near & mid-infrared (0.6-15$\mu$m)
+- <span class="fragment">6.5m mirror performing spectroscopy across 4 instruments in near & mid-infrared (0.6-15$\mu$m)</span>
 
 <div style="text-align: center; width: 100%;"><img src="https://exoctk.stsci.edu/pandexo/static/img/pec_res.jpg" style="width: 100%; max-height: 620px; object-fit: contain; display: block; margin: 0 auto;" /></div>
 
@@ -374,9 +385,47 @@
 - <span class="fragment">**[POSEIDON](https://doi.org/10.21105/joss.04873):** Multidimensional transmission & emission retrieval code ([MacDonald 2023](https://doi.org/10.21105/joss.04873)) built for 2D/3D limb & terminator asymmetries, patchy clouds, and stellar activity</span>
 - <span class="fragment">**[PLATON](https://github.com/ideasrule/platon):** Fast, accessible open-source retrieval code ([Zhang et al. 2019](https://arxiv.org/abs/1811.11761), [2020](https://doi.org/10.3847/1538-4357/aba1e6); [PLATON 7](https://arxiv.org/html/2611.26680v1)) with GPU/accelerated sampling & two-limb support; code catalog in [MacDonald & Batalha (2023)](https://arxiv.org/abs/2303.12925)</span>
 
+---
+
+<h2 id="part-4" class="slide-part-title">Part 4: Case studies</h2>
+
+## WASP-107 b (Sing et al)
+
+- <span class="fragment">Observed with JWST NIRSpec</span>
+- <span class="fragment">Retrieval shows lots of CO$_2$, plus some H$_2$O and minimal CH$_4$</span>
+
+<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/Sing_WASP107b_retrieval.png" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
+
+-v-
+
+## WASP-107 b (Sing et al)
+- <span class="fragment">Lack of CH$_4$ puzzling - 3 order of magnitude less than expeted in equilibrium chemistry case!</span>
+- <span class="fragment">Implies additional physical process not accounted for... vertical mixing ($K_{zz}$)</span>
+
+<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/Sing_WASP107b_equilibrium_chemistry.png" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
+
+-v-
+
+## K2-18b (the infamous sub-Neptune)
+
+- Pre-JWST, Prof. Madhusudhan claimed all warm & temperate sub-Neptunes were potentially habitable "Hycean" (Hydrogren+Ocean) planets... which was refuted by many papers/experts/etc
+- JWST observations (NIRISS+NIRSpec) saw [methane, CO2 & "carbon-bearing molecules"](https://iopscience.iop.org/article/10.3847/2041-8213/acf577) which he claimed as biosignatures
+
+<div style="text-align: center; width: 100%;"><img src="../slide_data/slide_images/k218_Madhu_apjlacf577f3_lr.jpg" style="max-height: 450px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" /></div>
+
+-v-
+
+## K2-18b (the infamous sub-Neptune) - issues
+
+- <span class="fragment">Detection claim was "2.8$\sigma$", which is less than the typical claim of detection ($3\sigma$).</span>
+- <span class="fragment">The conversion from Bayes Factor -> $\sigma$ significance [is incorrect](https://arxiv.org/html/2510.00169v1) and only implies a maximum (i.e. $\lesseq 2.8\sigma$).</span>
+- <span class="fragment">The absorption of DMS occurs across almost all of one detector, and JWST detectors typically show an "offset" (which he fixed to zero).</span>
+- <span class="fragment">Other analyses [could not replicate the result](https://www.aanda.org/articles/aa/full_html/2025/08/aa55580-25/aa55580-25.html).</span>
+- <span class="fragment">His retrievals included standard molecules, and a single complex molecule: DMS. Further retrievals showed many molecules with carbon-carbon bonds replicate result</span>
+- <span class="fragment">Time will tell... But most of the exoplanet atmosphere field is united in critism of Madhu for over-hyping results.</span>
 
 ---
-<h2 id="part-4" class="slide-part-title">Part 4: The Project</h2>
+<h2 id="part-5" class="slide-part-title">Part 5: The Project</h2>
 
 ## Which observations to use
 
@@ -397,24 +446,59 @@
 ## Data & Data Access
 
 - Published reduced transmission spectra are available on the [NASA Exoplanet archive](https://exoplanetarchive.ipac.caltech.edu/cgi-bin/atmospheres/nph-firefly?atmospheres&facility=%27%JWST%%27&spec_type=%27transmission%%27).
+- However, there is no API/TAP access (except to see which data **exist**).
+- You will need to manually download spectra (the Exoplanet archive gives a `wget` line) and put them into the requisite folder for the analyses to run.
 
 -v-
 
 ## Speeding up retrievals
 
-- Sampling retrieval models can be **slow**, especially with large numbers of parameters and high resolution input data.
-- You will also want to iterate on analysis decisions (e.g. equilibrium or free chemistry, certain priors, etc) which will require multiple full runs.
-- Ideas to speed things up:
-  - Isothermal atmosphere (e.g. reduce PT complexity)
-  - Free abundances using limited molecular absorbers (H$_2$O, CO, CO$_2$, CH$_4$, grey clouds)
-  - Fix planetary radius & gravity
-  - Use retrieval tool designed for speed (e.g. jax-based ExoSkyrer, or PLATON)
+- <span class="fragment">Sampling retrieval models can be **slow**, especially with large numbers of parameters and high resolution input data.</span>
+- <span class="fragment">You will also want to iterate on analysis decisions (e.g. equilibrium or free chemistry, certain priors, etc) which will require multiple full runs.</span>
+- <span class="fragment">Ideas to speed things up:</span>
+  - <span class="fragment">Bin your data. You dont need $R=3500$ (e.g. G395H). $R\sim250$ is probably fine.</span>
+  - <span class="fragment">Isothermal atmosphere (e.g. reduce PT complexity)</span>
+  - <span class="fragment">Free abundances using limited molecular absorbers (H$_2$O, CO, CO$_2$, CH$_4$, grey clouds)</span>
+  - <span class="fragment">Fix planetary radius & gravity</span>
+  - <span class="fragment">Use retrieval tool designed for speed (e.g. jax-based ExoSkyrer, or PLATON)</span>
+
+-v-
+
+### Using Elsie's ExoSkyrer
+
+- Need to install from [Github](https://github.com/ELeeAstro/Exo_Skryer) using `git clone https://github.com/ELeeAstro/Exo_Skryer`
+- You can find some [documentation and excamples on readthedocs](https://exo-skryer.readthedocs.io/en/latest/).
+- Need to add a local environment variable: `export EXO_SKRYER_DIR="/path/to/ExoSkyrer"`
+- Need to download custom opacity data files from [gdrive link](https://drive.google.com/drive/folders/1qmTAwizPOZATYvrOeXSDHTKKhxpi-LKA) for each and every molecule in the model, and put them in the equivalent path
+
+-v-
+
+### The example scripts
+
+### `retrieval_handmade_isothermal.py`
+
+- The analytic isothermal transit-radius formula (Heng & Kitzmann 2017), with cross-sections from DACE, H$_2$ Rayleigh scattering, and the cloud as an opaque floor.
+- NB: no collision-induced H₂–H₂ & H₂–He absorption
+
+### `retrieval_platon.py`
+
+- **PLATON 7**'s free-chemistry mode with 8 parameters. 
+- Opacity data download might fail... Can download from [here](https://astro.uchicago.edu/~mz/data_8a209c5acecef4805d64d2714587df2f.zip)... 10 GB!
+- Also requires the GPU (CUDA) build of JAX, so Macs require a git clone/local install
+
+### `retrieval_exo_skryer.py`
+
+- Implements correlated-k opacities at R = 250, an isothermal profile, constant_vmr chemistry, and the deck cloud.
+- Writes a data file and 2 configuration files (with and without CO$_2$), runs both, then reads evidence.json and posterior.nc.
 
 -v-
 
 ## Project ideas
 
--v-
+- Free vs equilibrium retrievals for WASP-39b - is the atmosphere in equilibrium?
+- Carbon species in sub-Neptune TOI-270d - can you find ethane/C2H2?
+- Can you use the retrievals of young planets **V1298 Tau b** or **HIP 67522 b** to derive logg (and therefore planet mass)?
+- How much water is in the atmosphere of sub-Neptune K2-18b?
 
 ---
                     </textarea>

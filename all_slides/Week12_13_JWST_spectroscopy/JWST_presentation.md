@@ -71,6 +71,12 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 - These line-lists then need **broadening** for Doppler (thermal) + Lorentzian (pressure/collisional) effects into Voigt profiles[+]
 - Line-by-line $\sigma_\nu(P,T)$ is computationally heavy, so models precompute **opacity sampling** grids or **correlated-$k$** tables (e.g. [helios-k](https://github.com/exoclime/HELIOS-K), [ExoTransmit](https://github.com/elizakempton/ExoTransmit)) [+]
 
+-v-
+
+## Absorption Opacities & Line Lists
+
+[i=Opacity-cross-sections-in-the-1-to-5-i-i14m-region-for-H-2-O-in-LTE-and-non-LTE-at-3105170930.png]
+
 <!--- The effective radius 
 - $z_{\rm{min},\nu}$ varies with wavelength due to opacities-->
 
@@ -333,6 +339,44 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 - **[POSEIDON](https://doi.org/10.21105/joss.04873):** Multidimensional transmission & emission retrieval code ([MacDonald 2023](https://doi.org/10.21105/joss.04873)) built for 2D/3D limb & terminator asymmetries, patchy clouds, and stellar activity [+]
 - **[PLATON](https://github.com/ideasrule/platon):** Fast, accessible open-source retrieval code ([Zhang et al. 2019](https://arxiv.org/abs/1811.11761), [2020](https://doi.org/10.3847/1538-4357/aba1e6); [PLATON 7](https://arxiv.org/html/2611.26680v1)) with GPU/accelerated sampling & two-limb support; code catalog in [MacDonald & Batalha (2023)](https://arxiv.org/abs/2303.12925) [+]
 
+---
+
+[P "Case studies"]
+
+## WASP-107 b (Sing et al)
+
+- Observed with JWST NIRSpec[+]
+- Retrieval shows lots of CO$_2$, plus some H$_2$O and minimal CH$_4$[+]
+
+[i=Sing_WASP107b_retrieval.png]
+
+-v-
+
+## WASP-107 b (Sing et al)
+- Lack of CH$_4$ puzzling - 3 order of magnitude less than expeted in equilibrium chemistry case![+]
+- Implies additional physical process not accounted for... vertical mixing ($K_{zz}$)[+]
+
+[i=Sing_WASP107b_equilibrium_chemistry.png]
+
+-v-
+
+## K2-18b (the infamous sub-Neptune)
+
+- Pre-JWST, Prof. Madhusudhan claimed all warm & temperate sub-Neptunes were potentially habitable "Hycean" (Hydrogren+Ocean) planets... which was refuted by many papers/experts/etc
+- JWST observations (NIRISS+NIRSpec) saw [methane, CO2 & "carbon-bearing molecules"](https://iopscience.iop.org/article/10.3847/2041-8213/acf577) which he claimed as biosignatures
+
+[i=k218_Madhu_apjlacf577f3_lr.jpg]
+
+-v-
+
+## K2-18b (the infamous sub-Neptune) - issues
+
+- Detection claim was "2.8$\sigma$", which is less than the typical claim of detection ($3\sigma$).[+]
+- The conversion from Bayes Factor -> $\sigma$ significance [is incorrect](https://arxiv.org/html/2510.00169v1) and only implies a maximum (i.e. $\lesseq 2.8\sigma$).[+]
+- The absorption of DMS occurs across almost all of one detector, and JWST detectors typically show an "offset" (which he fixed to zero).[+]
+- Other analyses [could not replicate the result](https://www.aanda.org/articles/aa/full_html/2025/08/aa55580-25/aa55580-25.html).[+]
+- His retrievals included standard molecules, and a single complex molecule: DMS. Further retrievals showed many molecules with carbon-carbon bonds replicate result[+]
+- Time will tell... But most of the exoplanet atmosphere field is united in critism of Madhu for over-hyping results.[+]
 
 ---
 [P "The Project"]
@@ -356,23 +400,58 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 ## Data & Data Access
 
 - Published reduced transmission spectra are available on the [NASA Exoplanet archive](https://exoplanetarchive.ipac.caltech.edu/cgi-bin/atmospheres/nph-firefly?atmospheres&facility=%27%JWST%%27&spec_type=%27transmission%%27).
+- However, there is no API/TAP access (except to see which data **exist**).
+- You will need to manually download spectra (the Exoplanet archive gives a `wget` line) and put them into the requisite folder for the analyses to run.
 
 -v-
 
 ## Speeding up retrievals
 
-- Sampling retrieval models can be **slow**, especially with large numbers of parameters and high resolution input data.
-- You will also want to iterate on analysis decisions (e.g. equilibrium or free chemistry, certain priors, etc) which will require multiple full runs.
-- Ideas to speed things up:
-  - Isothermal atmosphere (e.g. reduce PT complexity)
-  - Free abundances using limited molecular absorbers (H$_2$O, CO, CO$_2$, CH$_4$, grey clouds)
-  - Fix planetary radius & gravity
-  - Use retrieval tool designed for speed (e.g. jax-based ExoSkyrer, or PLATON)
+- Sampling retrieval models can be **slow**, especially with large numbers of parameters and high resolution input data.[+]
+- You will also want to iterate on analysis decisions (e.g. equilibrium or free chemistry, certain priors, etc) which will require multiple full runs.[+]
+- Ideas to speed things up:[+]
+  - Bin your data. You dont need $R=3500$ (e.g. G395H). $R\sim250$ is probably fine.[+]
+  - Isothermal atmosphere (e.g. reduce PT complexity)[+]
+  - Free abundances using limited molecular absorbers (H$_2$O, CO, CO$_2$, CH$_4$, grey clouds)[+]
+  - Fix planetary radius & gravity[+]
+  - Use retrieval tool designed for speed (e.g. jax-based ExoSkyrer, or PLATON)[+]
+
+-v-
+
+### Using Elsie's ExoSkyrer
+
+- Need to install from [Github](https://github.com/ELeeAstro/Exo_Skryer) using `git clone https://github.com/ELeeAstro/Exo_Skryer`
+- You can find some [documentation and excamples on readthedocs](https://exo-skryer.readthedocs.io/en/latest/).
+- Need to add a local environment variable: `export EXO_SKRYER_DIR="/path/to/ExoSkyrer"`
+- Need to download custom opacity data files from [gdrive link](https://drive.google.com/drive/folders/1qmTAwizPOZATYvrOeXSDHTKKhxpi-LKA) for each and every molecule in the model, and put them in the equivalent path
+
+-v-
+
+### The example scripts
+
+### `retrieval_handmade_isothermal.py`
+
+- The analytic isothermal transit-radius formula (Heng & Kitzmann 2017), with cross-sections from DACE, H$_2$ Rayleigh scattering, and the cloud as an opaque floor.
+- NB: no collision-induced H₂–H₂ & H₂–He absorption
+
+### `retrieval_platon.py`
+
+- **PLATON 7**'s free-chemistry mode with 8 parameters. 
+- Opacity data download might fail... Can download from [here](https://astro.uchicago.edu/~mz/data_8a209c5acecef4805d64d2714587df2f.zip)... 10 GB!
+- Also requires the GPU (CUDA) build of JAX, so Macs require a git clone/local install
+
+### `retrieval_exo_skryer.py`
+
+- Implements correlated-k opacities at R = 250, an isothermal profile, constant_vmr chemistry, and the deck cloud.
+- Writes a data file and 2 configuration files (with and without CO$_2$), runs both, then reads evidence.json and posterior.nc.
 
 -v-
 
 ## Project ideas
 
-- TBD
+- Free vs equilibrium retrievals for WASP-39b - is the atmosphere in equilibrium?
+- Carbon species in sub-Neptune TOI-270d - can you find ethane/C2H2?
+- Can you use the retrievals of young planets **V1298 Tau b** or **HIP 67522 b** to derive logg (and therefore planet mass)?
+- How much water is in the atmosphere of sub-Neptune K2-18b?
 
 ---
