@@ -441,29 +441,15 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 
 ### The example script
 
-### `retrieval_wasp39b.py`
+### `retrieval_exoskryer.py`
 
-- Replaces three separate scripts with three back-ends (PLATON,  ExoSkryer, Custom)
-- Sophie has contributed a webscraper to access Exoplanet Archive data 
-
--v-
-## Old example scripts:
-
-### `retrieval_handmade_isothermal.py`
-
-- The analytic isothermal transit-radius formula (Heng & Kitzmann 2017), with cross-sections from DACE, H$_2$ Rayleigh scattering, and the cloud as an opaque floor.
-- NB: no collision-induced H₂–H₂ & H₂–He absorption
-
-### `retrieval_platon.py`
-
-- **PLATON 7**'s free-chemistry mode with 8 parameters. 
-- Opacity data download might fail... Can download from [here](https://astro.uchicago.edu/~mz/data_8a209c5acecef4805d64d2714587df2f.zip)... 10 GB!
-- Also requires the GPU (CUDA) build of JAX, so Macs require a git clone/local install
-
-### `retrieval_exo_skryer.py`
-
-- Implements correlated-k opacities at R = 250, an isothermal profile, constant_vmr chemistry, and the deck cloud.
-- Writes a data file and 2 configuration files (with and without CO$_2$), runs both, then reads evidence.json and posterior.nc.
+- Replaces three separate scripts (with PLATON,  ExoSkryer & Custom back-end) with a single ExoSkryer back-end
+- Sophie has contributed a webscraper to access Exoplanet Archive data
+- The script also plots spectral contributions for each molecule, and the posterior "corner plots"
+- You should be able to select a planet using `planet="HATS-6 b"`, and the instrument using `instrument="PRISM"` (combined instruments is possible via `instrument="NIRSpec,NIRISS"`)
+  - These can also be initialised as a script, e.g. `python retrieval_exoskryer.py --planet "HATS-6 b" --instrument "NIRSpec,NIRISS"`.
+- One key aspect is going to be **Bayesian model comparison**. The log evidence $\log{Z}$ should favour the "best" model.
+- The script includes tests for individual molecules (or removing one), a haze slope, stellar contamination, and equilibrium chemistry.
 
 -v-
 
