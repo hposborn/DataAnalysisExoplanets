@@ -381,6 +381,18 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 ---
 [P "The Project"]
 
+### Goals
+
+- Develop intuition of:
+  - How transmission spectroscopy (and atmospheric retrievals) work
+  - Which planets are best suited
+  - What physics is important
+  - What we can actually measure using this method
+- Access atmospheric spectra derived from space-based observations
+- Apply some Bayesian model comparison to select
+
+-v-
+
 ## Which observations to use
 
 - JWST transmission spectroscopy data is definitely the highest SNR data and largest wavelength range, and therefore I would only recommend using this.[+]
@@ -427,7 +439,15 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 
 -v-
 
-### The example scripts
+### The example script
+
+### `retrieval_wasp39b.py`
+
+- Replaces three separate scripts with three back-ends (PLATON,  ExoSkryer, Custom)
+- Sophie has contributed a webscraper to access Exoplanet Archive data 
+
+-v-
+## Old example scripts:
 
 ### `retrieval_handmade_isothermal.py`
 
@@ -449,9 +469,12 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 
 ## Project ideas
 
-- Free vs equilibrium retrievals for WASP-39b - is the atmosphere in equilibrium?
-- Carbon species in sub-Neptune TOI-270d - can you find ethane/C2H2?
-- Can you use the retrievals of young planets **V1298 Tau b** or **HIP 67522 b** to derive logg (and therefore planet mass)?
-- How much water is in the atmosphere of sub-Neptune K2-18b?
+- Does changing the spectral resolution produce different retreived abundances?
+- Compare free & equilibrium retrievals for **WASP-39b** - is the atmosphere in equilibrium?
+- Find carbon species in sub-Neptune **TOI-270d** - does ethane/C2H2 improve your fit?
+- Use retrievals of young planets **V1298 Tau b** or **HIP 67522 b** to derive logg (and therefore planet mass)?
+- How much water is in the atmosphere of sub-Neptune **K2-18b**?
+- Perform retrievals on successive transits of the same planet (and/or different spectral extractions); are the results consistent?
+- Can you derive atmospheric abundances (e.g. H$_2$O on GJ9827d, metallicity on giants) which help constrain interior structure models?
 
 ---
