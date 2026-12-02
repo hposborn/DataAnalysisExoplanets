@@ -338,6 +338,8 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 - **[TauREx 3](https://arxiv.org/abs/2105.05666):** Modular, extensible retrieval framework ([Al-Refaie et al. 2021](https://doi.org/10.3847/1538-4357/ac0252)) with plug-in chemistry, cloud, and stellar/instrument modules [+]
 - **[POSEIDON](https://doi.org/10.21105/joss.04873):** Multidimensional transmission & emission retrieval code ([MacDonald 2023](https://doi.org/10.21105/joss.04873)) built for 2D/3D limb & terminator asymmetries, patchy clouds, and stellar activity [+]
 - **[PLATON](https://github.com/ideasrule/platon):** Fast, accessible open-source retrieval code ([Zhang et al. 2019](https://arxiv.org/abs/1811.11761), [2020](https://doi.org/10.3847/1538-4357/aba1e6); [PLATON 7](https://arxiv.org/html/2611.26680v1)) with GPU/accelerated sampling & two-limb support; code catalog in [MacDonald & Batalha (2023)](https://arxiv.org/abs/2303.12925) [+]
+- **[ExoSkryer](https://exo-skryer.readthedocs.io/en/latest/):** Retrieval suite build for 3D GCMs and JAX-accelerated [Lee et al. (2026)](https://arxiv.org/html/2602.19687v2) [+]
+- - **[BeAR](https://daniel-kitzmann.github.io/beardevdoc/index.html):** GPU-accelerated low- and high-res retrievals [Wang et al. (2026)](https://arxiv.org/html/2611.08489v1) [+]
 
 ---
 
@@ -365,7 +367,7 @@ title: "Project 1 - Exoplanet atmospheric measurements"
 - Pre-JWST, Prof. Madhusudhan claimed all warm & temperate sub-Neptunes were potentially habitable "Hycean" (Hydrogren+Ocean) planets... which was refuted by many papers/experts/etc
 - JWST observations (NIRISS+NIRSpec) saw [methane, CO2 & "carbon-bearing molecules"](https://iopscience.iop.org/article/10.3847/2041-8213/acf577) which he claimed as biosignatures
 
-[i=k218_Madhu_apjlacf577f3_lr.jpg]
+[ism=k218_Madhu_apjlacf577f3_lr.jpg]
 
 -v-
 
