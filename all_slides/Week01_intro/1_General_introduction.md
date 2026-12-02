@@ -64,7 +64,7 @@ Most interesting recent example, **HD110067**, a resonant chain of 6 planets whi
 
 # Assessment:
 - 0.5% for attendance at each session (total: 10%)[+]
-- 45% from small projects (7.5% each)[+]
+- 55% from small projects (~9% each)[+]
 - 35% from a focussed final project (20% report, 15% presentation)[+]
 
 -v-
